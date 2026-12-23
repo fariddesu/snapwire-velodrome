@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SNAPWIRE — Timber Velodrome Kart Racer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141923;
+      font-family: "Trebuchet MS", "Arial Black", Impact, system-ui, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #141923;
+    }
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 160vh;
+      max-height: 62.5vw;
+      background: #26A6C8;
+      cursor: crosshair;
+    }
+    #menuOverlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      background: rgba(20, 25, 35, 0.42);
+    }
+    #menuOverlay.hidden {
+      display: none;
+      pointer-events: none;
+    }
+    .menu-card {
+      background: #F7F3E9;
+      border: 4px solid #141923;
+      box-shadow: 8px 8px 0 #141923;
+      padding: 24px 32px;
+      width: min(560px, 92vw);
+      color: #141923;
+      text-align: center;
+    }
+    .menu-title {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #E5383B;
+      text-shadow: 3px 3px 0 #141923;
+      line-height: 1;
+    }
+    .menu-sub {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #16304A;
+    }
+    .track-row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .track-btn {
+      padding: 10px 12px;
+      border: 3px solid #141923;
+      background: #FFFDF7;
+      color: #141923;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #141923;
+      transition: transform 0.08s ease;
+    }
+    .track-btn:hover { transform: translate(-1px, -1px); }
+    .track-btn.active {
+      background: #FFE033;
+      color: #141923;
+    }
+    .start-btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px 20px;
+      border: 4px solid #141923;
+      background: #E5383B;
+      color: #FFFDF7;
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 #141923;
+    }
+    .start-btn:hover { background: #FF4A4D; }
+    .controls-line {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #16304A;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gameCanvas" width="1280" height="800"></canvas>
+    <div id="menuOverlay" class="hidden">
+      <div class="menu-card">
+        <div class="menu-title">SNAPWIRE</div>
+        <div class="menu-sub">Hook apex pylons to whip past rivals. Release in orange to sling boost — hold too long and snap!</div>
+        <div id="trackButtons" class="track-row"></div>
+        <button id="startRaceBtn" class="start-btn" type="button">RACE VELODROME</button>
+        <div class="controls-line">W/↑ Drive · A/D Steer · Hold SPACE or Left-Click Hook Pylon · E/Right-Click Item · R Restart</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
